@@ -5,6 +5,7 @@ import Image from "next/image";
 import { siteConfig } from "@/site.config";
 import { PhoneLink } from "@/components/PhoneLink";
 import { JsonLd } from "@/components/JsonLd";
+import { QuoteSection } from "@/components/QuoteSection";
 import reviews from "../../../../content/reviews.json";
 import { getGalleryForService } from "../../../../content/gallery";
 
@@ -335,6 +336,8 @@ export default function ServiceDetailPage({
           </div>
         </div>
       </section>
+
+      <QuoteSection />
 
       <section className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
         <div className="mx-auto max-w-content space-y-10">

@@ -1,6 +1,7 @@
 import { PhoneLink } from "@/components/PhoneLink";
 import { siteConfig } from "@/site.config";
 import { JsonLd } from "@/components/JsonLd";
+import { QuoteSection } from "@/components/QuoteSection";
 import { Wrench, ScanSearch, Truck, Clock, MapPin } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
@@ -88,6 +89,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <QuoteSection />
 
       {/* Why Big Bear */}
       <section className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8">

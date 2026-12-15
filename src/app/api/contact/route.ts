@@ -41,7 +41,7 @@ export async function POST(req: Request) {
         email: email || undefined,
         message,
         website,
-        businessSlug: siteConfig.crmBusinessSlug,
+        businessSlug: siteConfig.businessSlug,
         smsConsent: true,
       }),
     });

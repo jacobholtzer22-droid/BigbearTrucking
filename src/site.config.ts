@@ -26,6 +26,10 @@ export const siteConfig = {
     sunday: { open: "00:00", close: "00:00", closed: true },
   },
   hoursDisplay: "24-hour service, Monday through Saturday",
+  // Read from the Google Business Profile 2026-08-04 (seo/FACTS.md).
+  googleRating: { rating: "5.0", count: 13 },
+  // Google Business Profile, 2026-08-04 (seo/FACTS.md).
+  paymentsDisplay: "Credit and debit cards accepted",
   sameAs: [
     "https://www.facebook.com/Bigbeartruckrepair1",
     "https://www.yelp.com/biz/big-bear-truck-repair-grand-rapids",

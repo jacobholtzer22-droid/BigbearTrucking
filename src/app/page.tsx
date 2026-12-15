@@ -202,7 +202,8 @@ export default function Home() {
             What Our Customers Say
           </h2>
           <p className="mt-3 text-center font-body text-lg text-steel">
-            5.0 on Google across 13 reviews
+            {siteConfig.googleRating.rating} on Google across{" "}
+            {siteConfig.googleRating.count} reviews
           </p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {(["Veronica Ceja", "D B", "Rosie Bernal", "Maria G", "Matthew Patrickson", "Spencer H."] as const).map((name) => {

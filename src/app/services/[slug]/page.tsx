@@ -296,6 +296,7 @@ export default function ServiceDetailPage({
               alt={header.alt}
               width={1280}
               height={960}
+              priority
               className="absolute inset-0 h-full w-full object-cover"
               sizes="100vw"
             />
@@ -332,6 +333,14 @@ export default function ServiceDetailPage({
             </h1>
             <p className="mx-auto mt-6 max-w-3xl font-body text-lg text-smoke leading-relaxed">
               {content.intro}
+            </p>
+            <p className="mx-auto mt-4 max-w-3xl font-body font-bold text-bone">
+              <span className="text-safety-amber" aria-hidden="true">
+                &#9733;{" "}
+              </span>
+              {siteConfig.googleRating.rating} on Google across{" "}
+              {siteConfig.googleRating.count} reviews.{" "}
+              {siteConfig.paymentsDisplay}.
             </p>
           </div>
         </div>

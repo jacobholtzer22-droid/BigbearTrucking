@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: { absolute: "Privacy Policy | Big Bear Truck Repair" },
   description: "How Big Bear Truck Repair handles the information you share on this website.",
+  alternates: { canonical: "./" },
 };
 
 export default function PrivacyPage() {

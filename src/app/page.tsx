@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PhoneLink } from "@/components/PhoneLink";
 import { siteConfig } from "@/site.config";
 import { JsonLd } from "@/components/JsonLd";
@@ -6,6 +7,10 @@ import { Wrench, ScanSearch, Truck, Clock, MapPin } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import reviews from "../../content/reviews.json";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "./" },
+};
 
 const homeFaqs = [
   {

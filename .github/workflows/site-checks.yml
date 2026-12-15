@@ -1,0 +1,50 @@
+name: Mobile speed
+
+# Vercel builds each pull request. This job only measures: Lighthouse (mobile, simulated throttling) against the LIVE site,
+# median of 3 runs per page. On a pull request that is the "before" reading;
+# after the deploy, run it again by hand for the "after" reading.
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mobile-speed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lighthouse mobile, 3 runs per page
+        run: |
+          set -euo pipefail
+          npm install -g lighthouse@12
+          base=https://www.bigbeartruckrepair.com
+          for path in / /services/truck-repair /services/roadside-assistance; do
+            name="$(printf '%s' "$path" | tr '/' '_')"
+            for i in 1 2 3; do
+              lighthouse "$base$path" --quiet --only-categories=performance \
+                --chrome-flags="--headless=new --no-sandbox" \
+                --output=json --output-path="lh${name}-${i}.json"
+            done
+            jq -rs --arg path "$path" '
+              sort_by(.categories.performance.score) | .[1] as $m
+              | "SPEED \($path) score=\($m.categories.performance.score * 100 | round)"
+              + " all=\([.[].categories.performance.score * 100 | round] | join("/"))"
+              + " LCP=\($m.audits["largest-contentful-paint"].displayValue)"
+              + " FCP=\($m.audits["first-contentful-paint"].displayValue)"
+              + " TBT=\($m.audits["total-blocking-time"].displayValue)"
+              + " CLS=\($m.audits["cumulative-layout-shift"].displayValue)"
+              + " weight=\($m.audits["total-byte-weight"].displayValue)"
+            ' lh${name}-*.json | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-mobile
+          path: lh*.json
+          retention-days: 30

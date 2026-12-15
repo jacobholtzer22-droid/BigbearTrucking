@@ -3,6 +3,16 @@ import Link from "next/link";
 import Image from "next/image";
 import { siteConfig } from "@/site.config";
 import { PhoneLink } from "@/components/PhoneLink";
+import reviews from "../../../content/reviews.json";
+
+// Real, platform-attributed reviews that back up the claims on this page:
+// repeat customers, honest diagnostics, road calls.
+const aboutReviews = [
+  "Matthew Patrickson",
+  "Spencer H.",
+  "Veronica Ceja",
+  "Rosie Bernal",
+].flatMap((name) => reviews.filter((r) => r.name === name));
 
 export const metadata: Metadata = {
   title: `About | Truck Repair in ${siteConfig.city}, ${siteConfig.state}`,
@@ -72,20 +82,40 @@ export default function AboutPage() {
             </div>
             <div className="rounded-lg border border-bone bg-white p-6 shadow-sm text-center">
               <p className="font-display text-3xl font-bold text-safety-amber">
-                Commercial
+                {siteConfig.googleRating.rating} on Google
               </p>
               <p className="mt-1 font-body text-sm text-steel">
-                Truck Specialists
+                Across {siteConfig.googleRating.count} reviews
               </p>
             </div>
             <div className="rounded-lg border border-bone bg-white p-6 shadow-sm text-center">
               <p className="font-display text-3xl font-bold text-safety-amber">
-                Honest
+                We Come to You
               </p>
               <p className="mt-1 font-body text-sm text-steel">
-                Diagnostics & Pricing
+                {siteConfig.paymentsDisplay}
               </p>
             </div>
+          </div>
+
+          <h2 className="mt-16 font-display text-3xl font-bold text-asphalt sm:text-4xl">
+            What Truck Owners Say About Us
+          </h2>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {aboutReviews.map((review) => (
+              <blockquote
+                key={review.name}
+                className="rounded-lg border border-bone bg-white p-6 shadow-sm"
+              >
+                <p className="font-body text-steel leading-relaxed">
+                  &ldquo;{review.text}&rdquo;
+                </p>
+                <footer className="mt-4 font-body text-sm text-asphalt">
+                  <strong>{review.name}</strong>, {review.rating} stars on{" "}
+                  {review.source}
+                </footer>
+              </blockquote>
+            ))}
           </div>
         </div>
       </section>
